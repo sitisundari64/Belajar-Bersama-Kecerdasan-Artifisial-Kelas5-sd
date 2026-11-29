@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Interaktif KKA Kelas V - Bab 4: Belajar Bersama Kecerdasan Artifisial</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ccfbf1;
+      --secondary: #2563eb;
+      --secondary-light: #dbeafe;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --pink: #db2777;
+      --pink-light: #fce7f3;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(13, 148, 136, 0.11);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Trebuchet MS', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 52%, #fefce8 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER & NAVIGATION */
+    .topbar {
+      background: linear-gradient(120deg, #0f766e 0%, #0d9488 50%, #2563eb 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.82rem;
+      opacity: 0.94;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-top:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* PROGRESS BAR */
+    .progress-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
+    .progress-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 160px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, #0d9488, #2563eb, #16a34a);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-pct {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--secondary);
+      min-width: 42px;
+      text-align: right;
+    }
+
+    /* TAB NAVIGATION */
+    .nav-tabs {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 2px solid #99f6e4;
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .tab-btn .tab-emoji {
+      font-size: 1.35rem;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+    }
+
+    .tab-btn .done-badge {
+      font-size: 0.7rem;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 1px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .tab-btn.completed .done-badge {
+      display: inline-block;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 18px auto 40px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.32s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS & TYPOGRAPHY */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .bg-teal { background: var(--primary-light); color: var(--primary-dark); }
+    .bg-blue { background: var(--secondary-light); color: #1e40af; }
+    .bg-amber { background: var(--accent-light); color: #b45309; }
+    .bg-purple { background: var(--purple-light); color: #6d28d9; }
+    .bg-pink { background: var(--pink-light); color: #be185d; }
+    .bg-green { background: var(--success-light); color: #15803d; }
+
+    h2 {
+      font-size: 1.42rem;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin: 14px 0 8px;
+      font-weight: 800;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    /* HERO BANNER */
+    .hero-box {
+      background: linear-gradient(135deg, #ccfbf1 0%, #dbeafe 55%, #fef3c7 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+      border: 2px solid #5eead4;
+    }
+
+    .hero-box h2 {
+      font-size: 1.56rem;
+      color: #0f766e;
+      margin-bottom: 8px;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 18px;
+      border-left: 5px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid #cbd5e1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: #0f766e;
+      color: #ffffff;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* KEYWORD FLIP CARDS */
+    .kw-card {
+      background: linear-gradient(145deg, #ffffff, #f0fdfa);
+      border: 2px solid #99f6e4;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .kw-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kw-card .kw-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .kw-card .kw-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .kw-card.open {
+      background: linear-gradient(145deg, #ccfbf1, #dbeafe);
+      border-color: var(--secondary);
+    }
+
+    .kw-card.open .kw-desc {
+      display: block;
+      color: #0f172a;
+    }
+
+    /* INTERACTIVE SIMULATORS */
+    .sim-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 2px solid #5eead4;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.22);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-blue {
+      background: var(--secondary);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-blue:hover { background: #1d4ed8; }
+
+    .btn-amber {
+      background: #d97706;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.22);
+    }
+
+    .btn-amber:hover { background: #b45309; }
+
+    .btn-purple {
+      background: var(--purple);
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.22);
+    }
+
+    .btn-purple:hover { background: #6d28d9; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .sim-result {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid #cbd5e1;
+      margin-top: 12px;
+    }
+
+    .item-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .item-chip {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* GUIDED PRACTICE & QUIZ */
+    .practice-step {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-weight: 600;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-light);
+      border-left: 5px solid var(--success);
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-light);
+      border-left: 5px solid var(--danger);
+      color: #7f1d1d;
+    }
+
+    /* MATCHING QUESTION */
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 12px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .match-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 2px solid #5eead4;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* QUIZ HEADER & SCOREBOARD */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f0fdfa;
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      border: 1px solid #99f6e4;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .diff-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .diff-mudah { background: #dcfce7; color: #15803d; }
+    .diff-sedang { background: #fef3c7; color: #b45309; }
+    .diff-sulit { background: #fce7f3; color: #be185d; }
+
+    .score-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0f766e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border: 5px solid #f59e0b;
+    }
+
+    .score-circle .num {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-circle .lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* FOOTER & WATERMARK */
+    .footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      margin-top: auto;
+    }
+
+    .watermark-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* NAV FOOTER BUTTONS */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-box { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .nav-tabs { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .match-row { grid-template-columns: 1fr; }
+      .brand-text h1 { font-size: 1rem; }
+      .card { padding: 18px 15px; }
+    }
+
+    /* PRINT STYLESHEET */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .topbar-actions, .progress-strip, .nav-tabs, .bottom-nav, .sim-controls, .btn, .modal-backdrop {
+        display: none !important;
+      }
+      .topbar {
+        position: static;
+        background: #0f766e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .section-panel {
+        display: block !important;
+      }
+      #panel-latihan, #panel-ujian {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .footer {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border-top: 2px solid #0f766e;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .watermark-pill {
+        background: #ccfbf1 !important;
+        color: #0f766e !important;
+        border-color: #0f766e !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Custom SVG Koka Mascot Mini -->
+          <svg width="36" height="36" viewBox="0 0 64 64">
+            <rect x="14" y="16" width="36" height="32" rx="10" fill="#0d9488" stroke="#0f172a" stroke-width="3"/>
+            <rect x="28" y="6" width="8" height="10" rx="4" fill="#5eead4" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="32" cy="5" r="4" fill="#f59e0b"/>
+            <circle cx="25" cy="29" r="4" fill="#ffffff"/>
+            <circle cx="39" cy="29" r="4" fill="#ffffff"/>
+            <circle cx="25" cy="29" r="2" fill="#0f172a"/>
+            <circle cx="39" cy="29" r="2" fill="#0f172a"/>
+            <path d="M24 39 Q32 45 40 39" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <rect x="8" y="25" width="6" height="12" rx="3" fill="#99f6e4" stroke="#0f172a" stroke-width="2"/>
+            <rect x="50" y="25" width="6" height="12" rx="3" fill="#99f6e4" stroke="#0f172a" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Koding &amp; Kecerdasan Artifisial • SD/MI Kelas V</h1>
+          <p>Bab 4: Belajar Bersama Kecerdasan Artifisial: Si Cerdas yang Terus Belajar</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-top" onclick="switchTab('peta')" title="Kembali ke Menu Utama">🏠 Menu Utama</button>
+        <button class="btn-top" onclick="toggleAudio()" id="btn-audio" title="Suara Efek">🔊 Suara: Aktif</button>
+        <button class="btn-top" onclick="window.print()" title="Cetak Ringkasan Materi">🖨️ Cetak Materi</button>
+        <button class="btn-top" onclick="openIdentityModal()" title="Ubah Nama Guru &amp; Sekolah">✏️ Identitas</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEARNING PROGRESS BAR -->
+  <div class="progress-strip">
+    <div class="progress-inner">
+      <span class="progress-label">📊 Progres Belajarmu:</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-pct" id="progress-pct">15%</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="nav-tabs" aria-label="Navigasi Materi">
+    <button class="tab-btn active" id="tab-peta" onclick="switchTab('peta')">
+      <span class="tab-emoji">🗺️</span>
+      <span>1. Peta Belajar</span>
+      <span class="done-badge">✓ Selesai</span>
+    </button>
+    <button class="tab-btn" id="tab-materi1" onclick="switchTab('materi1')">
+      <span class="tab-emoji">🗂️</span>
+      <span>2. Klasifikasi &amp; KA</span>
+      <span class="done-badge">✓ Dibaca</span>
+    </button>
+    <button class="tab-btn" id="tab-materi2" onclick="switchTab('materi2')">
+      <span class="tab-emoji">⚖️</span>
+      <span>3. Manual vs KA &amp; Bias</span>
+      <span class="done-badge">✓ Dibaca</span>
+    </button>
+    <button class="tab-btn" id="tab-latihan" onclick="switchTab('latihan')">
+      <span class="tab-emoji">🎯</span>
+      <span>4. Latihan Terbimbing</span>
+      <span class="done-badge">✓ Lulus</span>
+    </button>
+    <button class="tab-btn" id="tab-ujian" onclick="switchTab('ujian')">
+      <span class="tab-emoji">🏆</span>
+      <span>5. Uji Pemahaman</span>
+      <span class="done-badge">✓ Tuntas</span>
+    </button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- =========================================================
+         PANEL 1: IDENTITAS & PETA PEMBELAJARAN
+         ========================================================= -->
+    <section class="section-panel active" id="panel-peta">
+      <div class="hero-box">
+        <div>
+          <span class="badge-pill bg-teal">Modul Pembelajaran Interaktif • Fase C</span>
+          <h2>Belajar Bersama Kecerdasan Artifisial: Si Cerdas yang Terus Belajar</h2>
+          <p>Bagaimana aplikasi kamera bisa membedakan wajah manusia, kucing, dan buah apel? Bagaimana pula jika data yang diajarkan ke komputer kurang lengkap? Ayo selidiki rahasia <strong>Klasifikasi dan Data Input</strong> bersama <strong>Si Koka, Arif, Pepi, Rafi, dan Alya</strong>!</p>
+          <div class="speech-bubble">
+            <strong>💬 Kata Si Koka:</strong> <em>"Hai, sahabat cerdas! Di Bab 4 ini kita akan berlatih menjadi pelatih Kecerdasan Artifisial. Kita akan mengelompokkan benda, membandingkan klasifikasi manual dengan KA, dan mencegah kesalahan akibat data bias!"</em>
+          </div>
+        </div>
+        <div style="text-align: center;">
+          <!-- Embedded SVG Illustration: Koka Sorting & Classifying Objects -->
+          <svg width="265" height="215" viewBox="0 0 265 215" role="img" aria-label="Ilustrasi Robot Koka Melakukan Klasifikasi Objek">
+            <defs>
+              <linearGradient id="bgMint" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5eead4"/>
+                <stop offset="100%" stop-color="#93c5fd"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="249" height="199" rx="24" fill="url(#bgMint)" opacity="0.32"/>
+
+            <!-- Sorting Boxes Left & Right -->
+            <rect x="18" y="138" width="68" height="54" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="52" y="160" text-anchor="middle" font-size="18">🍎</text>
+            <text x="52" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">Kelompok Buah</text>
+
+            <rect x="179" y="138" width="68" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="213" y="160" text-anchor="middle" font-size="18">🔷</text>
+            <text x="213" y="180" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Kelompok Bentuk</text>
+
+            <!-- Floating Objects Above -->
+            <circle cx="52" cy="44" r="18" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+            <text x="52" y="50" text-anchor="middle" font-size="16">🍌</text>
+            <circle cx="213" cy="44" r="18" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+            <text x="213" y="50" text-anchor="middle" font-size="16">🔺</text>
+
+            <!-- Dashed Classification Arrows -->
+            <path d="M52 64 L52 132" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M213 64 L213 132" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 4"/>
+
+            <!-- Robot Koka Center -->
+            <rect x="128" y="24" width="9" height="15" rx="4" fill="#64748b"/>
+            <circle cx="132.5" cy="20" r="6.5" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+            <rect x="96" y="38" width="73" height="54" rx="16" fill="#e2e8f0" stroke="#0f766e" stroke-width="3"/>
+            <rect x="105" y="47" width="55" height="36" rx="10" fill="#0f172a"/>
+            <circle cx="120" cy="62" r="4.5" fill="#2dd4bf"/>
+            <circle cx="145" cy="62" r="4.5" fill="#2dd4bf"/>
+            <path d="M121 73 Q132.5 81 144 73" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+
+            <rect x="102" y="96" width="61" height="54" rx="14" fill="#94a3b8" stroke="#0f766e" stroke-width="3"/>
+            <rect x="113" y="108" width="39" height="24" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+            <text x="132.5" y="124" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">SORT AI</text>
+
+            <path d="M102 108 L78 122" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+            <path d="M163 108 L187 122" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+            <rect x="112" y="150" width="13" height="24" rx="5" fill="#64748b" stroke="#0f766e" stroke-width="2"/>
+            <rect x="140" y="150" width="13" height="24" rx="5" fill="#64748b" stroke="#0f766e" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- IDENTITAS & TUJUAN PEMBELAJARAN -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:1.5rem;">📋</span>
+            <h2>Identitas Modul</h2>
+          </div>
+          <ul style="padding-left: 20px; line-height: 1.8;">
+            <li><strong>Mata Pelajaran:</strong> Koding dan Kecerdasan Artifisial (KKA)</li>
+            <li><strong>Jenjang / Kelas:</strong> SD / MI Kelas V (Fase C)</li>
+            <li><strong>Bab / Topik:</strong> Bab 4 — Belajar Bersama Kecerdasan Artifisial: Si Cerdas yang Terus Belajar</li>
+            <li><strong>Cakupan Halaman:</strong> Hlm. 135–176 (Buku Siswa KKA Kelas V)</li>
+            <li><strong>Tokoh Pendamping:</strong> Si Koka, Arif, Pepi, Rafi, dan Alya</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span style="font-size:1.5rem;">🎯</span>
+            <h2>Tujuan Pembelajaran</h2>
+          </div>
+          <ol style="padding-left: 20px; line-height: 1.75;">
+            <li>Mengklasifikasikan benda sehari-hari berdasarkan <strong>aturan ciri tertentu</strong> (warna, bentuk, ukuran, fungsi) serta menerapkan <strong>klasifikasi berganda</strong>.</li>
+            <li>Menjelaskan cara <strong>Kecerdasan Artifisial (KA) belajar mengklasifikasikan data</strong> melalui pengenalan ciri dan pola.</li>
+            <li>Membandingkan <strong>klasifikasi manual oleh manusia</strong> dengan <strong>klasifikasi oleh KA</strong>.</li>
+            <li>Menganalisis <strong>pengaruh kelengkapan dan variasi data input</strong> terhadap akurasi KA serta mengenali bahaya <strong>data bias</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CONCEPT MAP (PETA KONSEP SVG) -->
+      <div class="card">
+        <div class="card-header">
+          <span style="font-size:1.5rem;">🧭</span>
+          <h2>Peta Konsep Pembelajaran Bab 4 (Klik Cabang untuk Belajar!)</h2>
+        </div>
+        <p>Klik salah satu kotak subbab pada peta konsep berikut untuk langsung mempelajari materinya:</p>
+        <div style="overflow-x:auto; text-align:center; padding: 8px 0;">
+          <svg width="780" height="250" viewBox="0 0 780 250" style="max-width:100%; height:auto;">
+            <!-- Center Node -->
+            <rect x="235" y="12" width="310" height="54" rx="16" fill="#0f766e"/>
+            <text x="390" y="36" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13.5">BAB 4: BELAJAR BERSAMA KA</text>
+            <text x="390" y="54" text-anchor="middle" fill="#ccfbf1" font-size="11.5">Si Cerdas yang Terus Belajar (Hlm. 135–176)</text>
+
+            <!-- Connectors -->
+            <path d="M390 66 L390 95 M95 95 L685 95 M95 95 L95 122 M292 95 L292 122 M488 95 L488 122 M685 95 L685 122" stroke="#0d9488" stroke-width="3" fill="none"/>
+
+            <!-- Node A -->
+            <g style="cursor:pointer;" onclick="switchTab('materi1')">
+              <rect x="12" y="122" width="166" height="108" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+              <circle cx="95" cy="144" r="14" fill="#0d9488"/>
+              <text x="95" y="149" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">A</text>
+              <text x="95" y="173" text-anchor="middle" fill="#0f766e" font-weight="bold" font-size="12.5">Klasifikasi dalam</text>
+              <text x="95" y="190" text-anchor="middle" fill="#0f766e" font-weight="bold" font-size="12.5">Kehidupan Sehari-Hari</text>
+              <text x="95" y="212" text-anchor="middle" fill="#0d9488" font-size="10.5">Ciri &amp; Klasifikasi Berganda</text>
+            </g>
+
+            <!-- Node B -->
+            <g style="cursor:pointer;" onclick="switchTab('materi1')">
+              <rect x="209" y="122" width="166" height="108" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="292" cy="144" r="14" fill="#2563eb"/>
+              <text x="292" y="149" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">B</text>
+              <text x="292" y="173" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="12.5">Bagaimana KA</text>
+              <text x="292" y="190" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="12.5">Melakukan Klasifikasi</text>
+              <text x="292" y="212" text-anchor="middle" fill="#2563eb" font-size="10.5">Data Contoh &amp; Prediksi</text>
+            </g>
+
+            <!-- Node C -->
+            <g style="cursor:pointer;" onclick="switchTab('materi2')">
+              <rect x="405" y="122" width="166" height="108" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+              <circle cx="488" cy="144" r="14" fill="#d97706"/>
+              <text x="488" y="149" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">C</text>
+              <text x="488" y="173" text-anchor="middle" fill="#92400e" font-weight="bold" font-size="12.5">Klasifikasi Manual</text>
+              <text x="488" y="190" text-anchor="middle" fill="#92400e" font-weight="bold" font-size="12.5">vs Klasifikasi KA</text>
+              <text x="488" y="212" text-anchor="middle" fill="#b45309" font-size="10.5">Indra-Logika vs Sensor-Data</text>
+            </g>
+
+            <!-- Node D -->
+            <g style="cursor:pointer;" onclick="switchTab('materi2')">
+              <rect x="602" y="122" width="166" height="108" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+              <circle cx="685" cy="144" r="14" fill="#7c3aed"/>
+              <text x="685" y="149" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">D</text>
+              <text x="685" y="173" text-anchor="middle" fill="#5b21b6" font-weight="bold" font-size="12.5">Pengaruh Data Input</text>
+              <text x="685" y="190" text-anchor="middle" fill="#5b21b6" font-weight="bold" font-size="12.5">&amp; Bahaya Data Bias</text>
+              <text x="685" y="212" text-anchor="middle" fill="#6d28d9" font-size="10.5">Variasi Data &amp; Akurasi KA</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- KISI-KISI MATERI -->
+      <div class="card">
+        <div class="card-header">
+          <span style="font-size:1.5rem;">📑</span>
+          <h2>Kisi-Kisi Materi &amp; Kompetensi Bab 4</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subbab</th>
+                <th>Topik Utama</th>
+                <th>Indikator Kompetensi Peserta Didik</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>4.A</strong></td>
+                <td>Klasifikasi dalam Kehidupan Sehari-Hari</td>
+                <td>Memahami konsep klasifikasi (pengelompokan benda berdasarkan ciri warna, bentuk, ukuran, atau fungsi) serta menerapkan klasifikasi berganda (dua ciri atau lebih sekaligus).</td>
+              </tr>
+              <tr>
+                <td><strong>4.B</strong></td>
+                <td>Bagaimana Kecerdasan Artifisial Melakukan Klasifikasi</td>
+                <td>Menjelaskan tahapan KA dalam mempelajari data contoh, mengekstraksi persamaan ciri, membentuk kelompok kategori, dan memprediksi klasifikasi objek baru.</td>
+              </tr>
+              <tr>
+                <td><strong>4.C</strong></td>
+                <td>Klasifikasi Manual dan Klasifikasi oleh KA</td>
+                <td>Membandingkan kelebihan, keterbatasan, dan cara kerja klasifikasi manual oleh manusia (indra &amp; logika) dengan klasifikasi oleh KA (sensor, data besar, dan pola algoritma).</td>
+              </tr>
+              <tr>
+                <td><strong>4.D</strong></td>
+                <td>Pengaruh Data Input terhadap Hasil Klasifikasi KA</td>
+                <td>Menganalisis pentingnya data input yang lengkap dan beragam serta mengidentifikasi bahaya data bias (kesalahan klasifikasi akibat data latih terlalu sedikit atau seragam).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KATA KUNCI INTERAKTIF -->
+      <div class="card">
+        <div class="card-header">
+          <span style="font-size:1.5rem;">🔑</span>
+          <h2>Kata Kunci Penting (Klik Kartu untuk Membuka Artinya!)</h2>
+        </div>
+        <div class="grid-5">
+          <div class="kw-card" onclick="toggleKeyword(this)">
+            <div class="kw-title">🗂️ Klasifikasi</div>
+            <div class="kw-desc">Proses mengelompokkan benda atau data berdasarkan persamaan ciri tertentu (warna, bentuk, ukuran, fungsi).</div>
+          </div>
+          <div class="kw-card" onclick="toggleKeyword(this)">
+            <div class="kw-title">🔀 Klasifikasi Berganda</div>
+            <div class="kw-desc">Pengelompokan benda menggunakan lebih dari satu aturan ciri secara bersamaan (misal: merah DAN bulat).</div>
+          </div>
+          <div class="kw-card" onclick="toggleKeyword(this)">
+            <div class="kw-title">🔍 Ekstraksi Ciri</div>
+            <div class="kw-desc">Cara KA mengamati bagian-bagian khas dari data contoh (seperti bentuk daun, warna kulit buah, atau garis wajah).</div>
+          </div>
+          <div class="kw-card" onclick="toggleKeyword(this)">
+            <div class="kw-title">⚖️ Manual vs KA</div>
+            <div class="kw-desc">Manusia mengelompokkan memakai pancaindra &amp; logika; KA memakai sensor, data besar, &amp; algoritma.</div>
+          </div>
+          <div class="kw-card" onclick="toggleKeyword(this)">
+            <div class="kw-title">⚠️ Data Bias</div>
+            <div class="kw-desc">Kesalahan prediksi KA karena data latih yang diberikan terlalu sedikit, tidak lengkap, atau terlalu seragam.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <span></span>
+        <button class="btn" onclick="switchTab('materi1')">Mulai Belajar Subbab A &amp; B ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANEL 2: MATERI SUBBAB A & B
+         ========================================================= -->
+    <section class="section-panel" id="panel-materi1">
+      <!-- SUBBAB A -->
+      <div class="card">
+        <div class="card-header">
+          <span class="badge-pill bg-teal">Subbab A</span>
+          <h2>Klasifikasi dalam Kehidupan Sehari-Hari</h2>
+        </div>
+
+        <p>Coba perhatikan rak buku di perpustakaan sekolah, lemari pakaianmu di rumah, atau tempat sampah terpilah (organik dan anorganik). Mengapa benda-benda tersebut disusun berkelompok? Itulah yang disebut <strong>Klasifikasi</strong>!</p>
+
+        <div class="speech-bubble" style="margin-bottom: 16px;">
+          <strong>📘 Definisi Penting:</strong> <strong>Klasifikasi</strong> adalah kegiatan mengelompokkan benda, makhluk hidup, atau informasi ke dalam kelompok-kelompok tertentu berdasarkan <strong>persamaan ciri atau sifat</strong> yang dimilikinya agar lebih rapi, mudah dicari, dan mudah dipahami.
+        </div>
+
+        <h3>🎨 Empat Dasar Ciri Klasifikasi Sederhana</h3>
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="mini-card">
+            <strong>1. Berdasarkan Warna</strong>
+            <p style="font-size:0.88rem; margin-top:4px;">Mengelompokkan kancing baju atau balok mainan menjadi kelompok merah, kuning, hijau, dan biru.</p>
+          </div>
+          <div class="mini-card">
+            <strong>2. Berdasarkan Bentuk</strong>
+            <p style="font-size:0.88rem; margin-top:4px;">Memisahkan benda berbentuk lingkaran (bola, piring) dari benda persegi (buku, kotak pensil).</p>
+          </div>
+          <div class="mini-card">
+            <strong>3. Berdasarkan Ukuran</strong>
+            <p style="font-size:0.88rem; margin-top:4px;">Menyusun botol minum atau sepatu dari ukuran kecil (S), sedang (M), hingga besar (L).</p>
+          </div>
+          <div class="mini-card">
+            <strong>4. Berdasarkan Fungsi</strong>
+            <p style="font-size:0.88rem; margin-top:4px;">Memisahkan alat tulis (pensil, penghapus), alat makan (sendok, garpu), dan alat kebersihan (sapu, kemoceng).</p>
+          </div>
+        </div>
+
+        <h3>🔀 Mengenal Klasifikasi Berganda</h3>
+        <p>Terkadang, mengelompokkan benda dengan <strong>satu ciri saja</strong> belum cukup. Misalnya di toko buah, ada apel merah besar, apel merah kecil, apel hijau besar, dan jeruk oranye kecil. Jika kita menggabungkan <strong>dua atau lebih aturan ciri sekaligus</strong>, kita sedang melakukan <strong>Klasifikasi Berganda</strong>!</p>
+
+        <div class="mini-card" style="background:#fffbeb; border-color:#f59e0b; margin-bottom:14px;">
+          <strong>💡 Contoh Klasifikasi Berganda di Sekitar Kita:</strong>
+          <ul style="padding-left:20px; margin-top:6px; font-size:0.92rem;">
+            <li><strong>Aturan 2 Ciri (Warna + Bentuk):</strong> Mengumpulkan benda yang <em>berwarna merah</em> <strong>DAN</strong> <em>berbentuk bulat</em> (contoh: apel merah, tomat, bola pingpong merah).</li>
+            <li><strong>Aturan 2 Ciri (Fungsi + Bahan):</strong> Mengelompokkan <em>alat makan</em> <strong>DAN</strong> <em>terbuat dari kayu</em> (contoh: sumpit kayu, sendok sayur kayu).</li>
+            <li><strong>Manfaat Klasifikasi Berganda:</strong> Kelompok benda menjadi jauh lebih spesifik, rapi, dan cepat ditemukan!</li>
+          </ul>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 1: KLASIFIKASI & KLASIFIKASI BERGANDA -->
+        <div class="sim-box">
+          <h3>🧪 Lab Interaktif 1: Uji Aturan Klasifikasi Benda!</h3>
+          <p>Di meja kelas terdapat 8 benda: <strong>🍎 Apel Merah (Bulat), 🍌 Pisang Kuning (Lonjong), 🍅 Tomat Merah (Bulat), ⚽ Bola Sepak Putih-Hitam (Bulat), 📒 Buku Tulis Kuning (Persegi), 🍊 Jeruk Oranye (Bulat), 🍓 Stroberi Merah (Kerucut), 🧱 Balok Kayu Merah (Persegi)</strong>.</p>
+          <p>Klik salah satu tombol aturan klasifikasi di bawah untuk melihat benda mana saja yang masuk ke kelompok tersebut:</p>
+          <div class="sim-controls">
+            <button class="btn" onclick="runClassifySim('warna_merah')">🎨 1 Ciri: Berwarna Merah</button>
+            <button class="btn btn-blue" onclick="runClassifySim('bentuk_bulat')">⚪ 1 Ciri: Berbentuk Bulat</button>
+            <button class="btn btn-amber" onclick="runClassifySim('berganda_merah_bulat')">🔀 Klasifikasi Berganda: Merah DAN Bulat</button>
+            <button class="btn btn-purple" onclick="runClassifySim('berganda_buah_kuning')">🔀 Klasifikasi Berganda: Buah DAN Kuning</button>
+          </div>
+          <div class="sim-result" id="classify-sim-output">
+            <em>Klik tombol aturan klasifikasi di atas untuk melihat hasil pengelompokannya!</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBBAB B -->
+      <div class="card">
+        <div class="card-header">
+          <span class="badge-pill bg-blue">Subbab B</span>
+          <h2>Bagaimana Kecerdasan Artifisial Melakukan Klasifikasi?</h2>
+        </div>
+
+        <p>Jika manusia mengelompokkan benda menggunakan mata dan pikiran, bagaimana cara <strong>Kecerdasan Artifisial (KA)</strong> melakukannya? KA tidak langsung tahu nama setiap benda. Ia harus <strong>dilatih langkah demi langkah</strong>!</p>
+
+        <!-- SVG DIAGRAM 4 TAHAP KA MELAKUKAN KLASIFIKASI -->
+        <div style="overflow-x:auto; text-align:center; margin: 14px 0;">
+          <svg width="780" height="210" viewBox="0 0 780 210" style="max-width:100%; height:auto;">
+            <!-- Step 1 -->
+            <rect x="8" y="18" width="174" height="174" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+            <circle cx="95" cy="42" r="14" fill="#0d9488"/>
+            <text x="95" y="47" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">1</text>
+            <text x="95" y="72" text-anchor="middle" font-weight="bold" fill="#0f766e" font-size="12.5">Mempelajari</text>
+            <text x="95" y="89" text-anchor="middle" font-weight="bold" fill="#0f766e" font-size="12.5">Data Contoh</text>
+            <text x="95" y="116" text-anchor="middle" fill="#1e293b" font-size="11">KA diberi ratusan</text>
+            <text x="95" y="132" text-anchor="middle" fill="#1e293b" font-size="11">gambar/data berlabel</text>
+            <text x="95" y="148" text-anchor="middle" fill="#1e293b" font-size="11">(misal: "Kucing" vs</text>
+            <text x="95" y="164" text-anchor="middle" fill="#1e293b" font-size="11">"Anjing").</text>
+
+            <!-- Arrow 1 -->
+            <line x1="185" y1="105" x2="202" y2="105" stroke="#0f766e" stroke-width="3"/>
+            <polygon points="202,99 212,105 202,111" fill="#0f766e"/>
+
+            <!-- Step 2 -->
+            <rect x="214" y="18" width="174" height="174" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+            <circle cx="301" cy="42" r="14" fill="#2563eb"/>
+            <text x="301" y="47" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">2</text>
+            <text x="301" y="72" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12.5">Mencari Persamaan</text>
+            <text x="301" y="89" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12.5">Ciri &amp; Pola</text>
+            <text x="301" y="116" text-anchor="middle" fill="#1e293b" font-size="11">KA mengamati ciri</text>
+            <text x="301" y="132" text-anchor="middle" fill="#1e293b" font-size="11">khas: bentuk telinga,</text>
+            <text x="301" y="148" text-anchor="middle" fill="#1e293b" font-size="11">kumis, ukuran hidung,</text>
+            <text x="301" y="164" text-anchor="middle" fill="#1e293b" font-size="11">dan pola warna bulu.</text>
+
+            <!-- Arrow 2 -->
+            <line x1="391" y1="105" x2="408" y2="105" stroke="#2563eb" stroke-width="3"/>
+            <polygon points="408,99 418,105 408,111" fill="#2563eb"/>
+
+            <!-- Step 3 -->
+            <rect x="420" y="18" width="174" height="174" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+            <circle cx="507" cy="42" r="14" fill="#d97706"/>
+            <text x="507" y="47" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">3</text>
+            <text x="507" y="72" text-anchor="middle" font-weight="bold" fill="#92400e" font-size="12.5">Membentuk</text>
+            <text x="507" y="89" text-anchor="middle" font-weight="bold" fill="#92400e" font-size="12.5">Kelompok (Model)</text>
+            <text x="507" y="116" text-anchor="middle" fill="#1e293b" font-size="11">KA menyusun aturan</text>
+            <text x="507" y="132" text-anchor="middle" fill="#1e293b" font-size="11">pola untuk memisahkan</text>
+            <text x="507" y="148" text-anchor="middle" fill="#1e293b" font-size="11">kelompok ciri Kucing</text>
+            <text x="507" y="164" text-anchor="middle" fill="#1e293b" font-size="11">dan kelompok Anjing.</text>
+
+            <!-- Arrow 3 -->
+            <line x1="597" y1="105" x2="614" y2="105" stroke="#d97706" stroke-width="3"/>
+            <polygon points="614,99 624,105 614,111" fill="#d97706"/>
+
+            <!-- Step 4 -->
+            <rect x="626" y="18" width="146" height="174" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+            <circle cx="699" cy="42" r="14" fill="#7c3aed"/>
+            <text x="699" y="47" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">4</text>
+            <text x="699" y="72" text-anchor="middle" font-weight="bold" fill="#5b21b6" font-size="12.5">Memprediksi</text>
+            <text x="699" y="89" text-anchor="middle" font-weight="bold" fill="#5b21b6" font-size="12.5">Objek Baru</text>
+            <text x="699" y="116" text-anchor="middle" fill="#1e293b" font-size="11">Saat foto hewan</text>
+            <text x="699" y="132" text-anchor="middle" fill="#1e293b" font-size="11">baru ditunjukkan,</text>
+            <text x="699" y="148" text-anchor="middle" fill="#1e293b" font-size="11">KA mencocokkan</text>
+            <text x="699" y="164" text-anchor="middle" fill="#1e293b" font-size="11">ciri &amp; menebaknya!</text>
+          </svg>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="mini-card">
+            <strong>♻️ Contoh 1: Tempat Sampah Pintar</strong>
+            <p style="font-size:0.9rem; margin-top:4px;">Kamera pada tempat sampah pintar mengamati ciri benda (kilau plastik, bentuk botol, tekstur daun), lalu mengklasifikasikannya otomatis ke wadah <em>Plastik</em>, <em>Kertas</em>, atau <em>Organik</em>.</p>
+          </div>
+          <div class="mini-card">
+            <strong>📧 Contoh 2: Filter Pesan Spam di Email</strong>
+            <p style="font-size:0.9rem; margin-top:4px;">KA mempelajari pola kata-kata mencurigakan pada ribuan email lama, lalu memprediksi apakah email baru yang masuk termasuk <em>Pesan Penting</em> atau <em>Spam</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn btn-outline" onclick="switchTab('peta')">⬅️ Kembali ke Peta Belajar</button>
+        <button class="btn" onclick="switchTab('materi2')">Lanjut ke Subbab C &amp; D ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANEL 3: MATERI SUBBAB C & D
+         ========================================================= -->
+    <section class="section-panel" id="panel-materi2">
+      <!-- SUBBAB C -->
+      <div class="card">
+        <div class="card-header">
+          <span class="badge-pill bg-amber">Subbab C</span>
+          <h2>Klasifikasi Manual dan Klasifikasi oleh Kecerdasan Artifisial</h2>
+        </div>
+
+        <p>Baik manusia maupun Kecerdasan Artifisial (KA) dapat mengelompokkan benda. Namun, alat yang digunakan, kecepatan kerja, dan keunggulannya memiliki perbedaan penting:</p>
+
+        <div class="grid-2">
+          <div class="mini-card" style="background:#fffbeb; border-color:#f59e0b;">
+            <h3 style="margin-top:0; color:#92400e;">🧒 Klasifikasi Manual (Oleh Manusia)</h3>
+            <ul style="padding-left:18px; font-size:0.9rem;">
+              <li><strong>Alat Utama:</strong> Pancaindra (mata melihat warna/bentuk, tangan meraba tekstur) dan akal budi / logika.</li>
+              <li><strong>Kelebihan:</strong> Mampu memahami konteks yang rumit, memiliki perasaan/empati, serta dapat mengambil keputusan bijak meski hanya melihat sedikit contoh.</li>
+              <li><strong>Keterbatasan:</strong> Cepat lelah dan melambat jika harus memilah ribuan hingga jutaan benda sekaligus.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card" style="background:#eff6ff; border-color:#3b82f6;">
+            <h3 style="margin-top:0; color:#1e3a8a;">🤖 Klasifikasi oleh KA (Kecerdasan Artifisial)</h3>
+            <ul style="padding-left:18px; font-size:0.9rem;">
+              <li><strong>Alat Utama:</strong> Sensor perangkat keras (kamera, mikrofon, pemindai), data latih dalam jumlah besar, dan pola algoritma komputer.</li>
+              <li><strong>Kelebihan:</strong> Sangat cepat, tidak pernah lelah, dan konsisten memilah jutaan data atau barang di pabrik dalam hitungan detik.</li>
+              <li><strong>Keterbatasan:</strong> Tidak memiliki perasaan dan sangat bergantung pada kualitas data latih yang diberikan manusia.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek Perbandingan</th>
+                <th>Klasifikasi Manual (Manusia)</th>
+                <th>Klasifikasi oleh KA (Komputer)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alat Pengenal Ciri</strong></td>
+                <td>Pancaindra (mata, telinga, kulit) dan logika berpikir</td>
+                <td>Perangkat keras sensor (kamera, mikrofon) dan algoritma</td>
+              </tr>
+              <tr>
+                <td><strong>Kebutuhan Data Awal</strong></td>
+                <td>Cukup melihat sedikit contoh sudah cepat mengerti</td>
+                <td>Membutuhkan banyak data latih agar polanya akurat</td>
+              </tr>
+              <tr>
+                <td><strong>Kecepatan untuk Data Besar</strong></td>
+                <td>Terbatas dan bisa lelah atau kurang teliti saat lama bekerja</td>
+                <td>Sangat cepat, konsisten, dan tidak mengenal lelah</td>
+              </tr>
+              <tr>
+                <td><strong>Pemahaman Makna &amp; Perasaan</strong></td>
+                <td>Memiliki empati, akal sehat, dan memahami situasi khusus</td>
+                <td>Hanya menghitung kecocokan pola angka/gambar tanpa emosi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBBAB D -->
+      <div class="card">
+        <div class="card-header">
+          <span class="badge-pill bg-purple">Subbab D</span>
+          <h2>Pengaruh Data Input terhadap Hasil Klasifikasi KA &amp; Bahaya Data Bias</h2>
+        </div>
+
+        <p>Mengapa KA terkadang bisa salah menebak benda? Jawabannya terletak pada <strong>Data Input (Data Latih)</strong> yang diberikan oleh manusia! Kualitas kecerdasan KA sangat ditentukan oleh kualitas dan variasi data yang dipelajarinya.</p>
+
+        <div class="speech-bubble" style="border-left-color: var(--purple); margin-bottom:16px;">
+          <strong>⚠️ Apa Itu Data Bias?</strong><br/>
+          <strong>Data Bias</strong> terjadi ketika data latih yang diberikan kepada KA <strong>terlalu sedikit, tidak lengkap, atau terlalu seragam</strong> (hanya mewakili satu jenis saja). Akibatnya, KA menjadi "berat sebelah" dan sering salah mengklasifikasikan objek baru yang berbeda tampilannya!
+        </div>
+
+        <!-- SVG DIAGRAM DATA BIAS VS DATA BERAGAM -->
+        <div style="overflow-x:auto; text-align:center; margin: 14px 0;">
+          <svg width="760" height="225" viewBox="0 0 760 225" style="max-width:100%; height:auto;">
+            <!-- Left: Data Bias -->
+            <rect x="10" y="10" width="355" height="205" rx="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="187" y="36" text-anchor="middle" font-weight="bold" fill="#991b1b" font-size="14">❌ KASUS 1: DATA BIAS (SERAGAM)</text>
+            <text x="187" y="60" text-anchor="middle" fill="#1e293b" font-size="12">Data Latih: Hanya 3 foto Apel Merah 🍎🍎🍎</text>
+            <rect x="30" y="75" width="315" height="55" rx="10" fill="#ffffff"/>
+            <text x="187" y="97" text-anchor="middle" fill="#991b1b" font-weight="bold" font-size="11.5">Kesimpulan Sempit KA:</text>
+            <text x="187" y="116" text-anchor="middle" fill="#475569" font-size="11">"Semua buah apel pasti berwarna merah!"</text>
+            <text x="187" y="155" text-anchor="middle" fill="#1e293b" font-size="12">Uji Objek Baru: Apel Hijau 🍏</text>
+            <text x="187" y="182" text-anchor="middle" fill="#dc2626" font-weight="bold" font-size="12.5">Hasil KA: SALAH! ("Bukan Apel!")</text>
+
+            <!-- Right: Data Lengkap & Beragam -->
+            <rect x="395" y="10" width="355" height="205" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="572" y="36" text-anchor="middle" font-weight="bold" fill="#14532d" font-size="14">✅ KASUS 2: DATA LENGKAP &amp; BERAGAM</text>
+            <text x="572" y="60" text-anchor="middle" fill="#1e293b" font-size="12">Data Latih: Ratusan Apel Merah &amp; Hijau 🍎🍏🍎🍏</text>
+            <rect x="415" y="75" width="315" height="55" rx="10" fill="#ffffff"/>
+            <text x="572" y="97" text-anchor="middle" fill="#14532d" font-weight="bold" font-size="11.5">Kesimpulan Cerdas KA:</text>
+            <text x="572" y="116" text-anchor="middle" fill="#475569" font-size="11">"Apel dikenali dari bentuk lekuk &amp; tangkainya!"</text>
+            <text x="572" y="155" text-anchor="middle" fill="#1e293b" font-size="12">Uji Objek Baru: Apel Hijau 🍏</text>
+            <text x="572" y="182" text-anchor="middle" fill="#16a34a" font-weight="bold" font-size="12.5">Hasil KA: TEPAT! ("Ini Buah Apel!")</text>
+          </svg>
+        </div>
+
+        <!-- INTERACTIVE SIMULATOR 2: LABORATORIUM DATA BIAS -->
+        <div class="sim-box">
+          <h3>🔬 Lab Interaktif 2: Eksperimen Data Input &amp; Data Bias!</h3>
+          <p>Bayangkan kamu sedang melatih aplikasi KA <strong>"Detektor Kendaraan Jalan Raya"</strong>. Pilih jenis paket data input di bawah ini untuk melatih KA, lalu lihat apa yang terjadi saat diuji di jalan raya sungguhan!</p>
+          <div class="sim-controls">
+            <button class="btn btn-amber" onclick="runBiasSim('bias_siang')">☀️ Paket A (Bias): Hanya Foto Mobil Siang Hari</button>
+            <button class="btn btn-purple" onclick="runBiasSim('bias_sedan')">🚗 Paket B (Bias): Hanya Foto Mobil Sedan Kecil</button>
+            <button class="btn" onclick="runBiasSim('lengkap')">🌟 Paket C (Lengkap &amp; Beragam): Berbagai Kendaraan, Siang &amp; Malam</button>
+          </div>
+          <div class="sim-result" id="bias-sim-output">
+            <em>Pilih salah satu paket data input di atas untuk menguji akurasi klasifikasi KA!</em>
+          </div>
+        </div>
+
+        <div class="speech-bubble" style="margin-top:16px; border-left-color: var(--primary);">
+          <strong>📌 Rangkuman Inti Bab 4:</strong>
+          <ul style="padding-left:20px; margin-top:6px; font-size:0.92rem;">
+            <li><strong>Klasifikasi</strong> mengelompokkan benda berdasarkan ciri (warna, bentuk, ukuran, fungsi); <strong>klasifikasi berganda</strong> menggabungkan dua ciri atau lebih sekaligus.</li>
+            <li>KA melakukan klasifikasi dengan <strong>mempelajari data contoh → mencari persamaan ciri → membentuk kelompok → memprediksi objek baru</strong>.</li>
+            <li><strong>Klasifikasi manual</strong> unggul dalam pemahaman konteks dan akal budi, sedangkan <strong>klasifikasi KA</strong> unggul dalam kecepatan dan konsistensi untuk data besar.</li>
+            <li>Agar terhindar dari <strong>data bias</strong>, data input yang diberikan kepada KA harus <strong>lengkap, akurat, dan beragam</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn btn-outline" onclick="switchTab('materi1')">⬅️ Kembali ke Subbab A &amp; B</button>
+        <button class="btn" onclick="switchTab('latihan')">Lanjut ke Latihan Terbimbing ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANEL 4: LATIHAN TERBIMBING BERTAHAP
+         ========================================================= -->
+    <section class="section-panel" id="panel-latihan">
+      <div class="card">
+        <div class="card-header">
+          <span class="badge-pill bg-teal">Latihan Bertahap</span>
+          <h2>🎯 Latihan Terbimbing Bab 4 Bersama Si Koka</h2>
+        </div>
+        <p><strong>Petunjuk Pengerjaan:</strong> Selesaikan 4 tahap latihan di bawah ini secara berurutan. Pilih jawabanmu, lalu tekan tombol <strong>"Periksa Jawaban"</strong> untuk melihat umpan balik dan pembahasan lengkap!</p>
+      </div>
+
+      <!-- TAHAP 1 -->
+      <div class="practice-step">
+        <span class="badge-pill bg-teal">Tahap 1 • Klasifikasi Berganda</span>
+        <h3>1. Menyortir Koleksi Kancing Baju</h3>
+        <p>Pepi ingin membantu ibunya merapikan kotak jahit menggunakan aturan <strong>klasifikasi berganda</strong>: <em>"Kancing berwarna biru <strong>DAN</strong> memiliki 4 lubang"</em>. Manakah kancing yang boleh dimasukkan Pepi ke kelompok tersebut?</p>
+        <div class="option-list">
+          <label class="option-item"><input type="radio" name="gp1" value="a"> A. Kancing berwarna biru dengan 2 lubang.</label>
+          <label class="option-item"><input type="radio" name="gp1" value="b"> B. Kancing berwarna biru dengan 4 lubang.</label>
+          <label class="option-item"><input type="radio" name="gp1" value="c"> C. Kancing berwarna merah dengan 4 lubang.</label>
+        </div>
+        <button class="btn" onclick="checkGuided(1, 'b', 'Tepat sekali! Dalam <strong>klasifikasi berganda</strong>, sebuah benda harus memenuhi <strong>semua aturan ciri yang ditetapkan sekaligus</strong>—yaitu berwarna biru DAN memiliki 4 lubang.')">✅ Periksa Jawaban Tahap 1</button>
+        <div class="feedback-box" id="gp1-fb"></div>
+      </div>
+
+      <!-- TAHAP 2 -->
+      <div class="practice-step">
+        <span class="badge-pill bg-blue">Tahap 2 • Urutan Cara KA Melakukan Klasifikasi</span>
+        <h3>2. Pasangkan Tahapan KA Melakukan Klasifikasi dengan Kegiatannya!</h3>
+        <p>Pilih kegiatan yang sesuai untuk setiap tahap kerja KA dalam mengklasifikasikan jenis daun tanaman:</p>
+        <div class="match-row">
+          <div><strong>Tahap Awal:</strong> Memberikan data contoh</div>
+          <select class="match-select" id="gp2-m1">
+            <option value="">-- Pilih Kegiatan KA --</option>
+            <option value="ciri">Mengamati bentuk tepi daun dan susunan tulang daun</option>
+            <option value="contoh">Memasukkan ratusan foto daun mangga &amp; daun jambu berlabel</option>
+            <option value="prediksi">Menebak nama daun baru yang difoto siswa di taman</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div><strong>Tahap Tengah:</strong> Mencari persamaan ciri</div>
+          <select class="match-select" id="gp2-m2">
+            <option value="">-- Pilih Kegiatan KA --</option>
+            <option value="ciri">Mengamati bentuk tepi daun dan susunan tulang daun</option>
+            <option value="contoh">Memasukkan ratusan foto daun mangga &amp; daun jambu berlabel</option>
+            <option value="prediksi">Menebak nama daun baru yang difoto siswa di taman</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div><strong>Tahap Akhir:</strong> Memprediksi objek baru</div>
+          <select class="match-select" id="gp2-m3">
+            <option value="">-- Pilih Kegiatan KA --</option>
+            <option value="ciri">Mengamati bentuk tepi daun dan susunan tulang daun</option>
+            <option value="contoh">Memasukkan ratusan foto daun mangga &amp; daun jambu berlabel</option>
+            <option value="prediksi">Menebak nama daun baru yang difoto siswa di taman</option>
+          </select>
+        </div>
+        <button class="btn btn-blue" style="margin-top:8px;" onclick="checkGuidedMatch2()">✅ Periksa Jawaban Tahap 2</button>
+        <div class="feedback-box" id="gp2-fb"></div>
+      </div>
+
+      <!-- TAHAP 3 -->
+      <div class="practice-step">
+        <span class="badge-pill bg-amber">Tahap 3 • Klasifikasi Manual vs KA</span>
+        <h3>3. Memilih Metode Klasifikasi di Pabrik Jeruk</h3>
+        <p>Sebuah perkebunan besar memanen <strong>50.000 buah jeruk</strong> setiap hari dan harus memisahkan jeruk berdasarkan ukuran serta tingkat kematangannya dalam waktu 1 jam agar tetap segar. Mengapa penggunaan mesin penyortir berbasis <strong>KA</strong> lebih unggul dibanding penyortiran manual untuk tugas ini?</p>
+        <div class="option-list">
+          <label class="option-item"><input type="radio" name="gp3" value="a"> A. Karena mesin KA memiliki perasaan kasihan kepada petani jeruk.</label>
+          <label class="option-item"><input type="radio" name="gp3" value="b"> B. Karena KA mampu memproses data visual sensor secara sangat cepat, konsisten, dan tidak lelah saat memilah jumlah besar.</label>
+          <label class="option-item"><input type="radio" name="gp3" value="c"> C. Karena manusia tidak memiliki indra penglihatan untuk melihat warna jeruk.</label>
+        </div>
+        <button class="btn btn-amber" onclick="checkGuided(3, 'b', 'Hebat! Keunggulan utama <strong>klasifikasi oleh KA</strong> adalah kecepatan tinggi, ketelitian yang konsisten, dan tidak mengenal lelah saat menangani ribuan hingga jutaan objek.')">✅ Periksa Jawaban Tahap 3</button>
+        <div class="feedback-box" id="gp3-fb"></div>
+      </div>
+
+      <!-- TAHAP 4 -->
+      <div class="practice-step">
+        <span class="badge-pill bg-purple">Tahap 4 • Mengatasi Data Bias</span>
+        <h3>4. Memperbaiki Aplikasi KA Pengenal Hewan</h3>
+        <p>Rafi membuat model KA untuk mengenali <strong>burung</strong>, tetapi ia hanya memasukkan 5 foto burung merpati berwarna putih. Ketika diuji dengan foto burung elang cokelat dan burung beo hitam, KA gagal mengenalinya sebagai burung. Apa langkah perbaikan terbaik yang harus dilakukan Rafi?</p>
+        <div class="option-list">
+          <label class="option-item"><input type="radio" name="gp4" value="a"> A. Menghapus semua foto burung merpati dan membiarkan data latih kosong.</label>
+          <label class="option-item"><input type="radio" name="gp4" value="b"> B. Menambahkan ratusan foto berbagai jenis, warna, dan ukuran burung agar data input lengkap dan tidak bias.</label>
+          <label class="option-item"><input type="radio" name="gp4" value="c"> C. Mengganti kamera komputer dengan kipas angin.</label>
+        </div>
+        <button class="btn btn-purple" onclick="checkGuided(4, 'b', 'Luar biasa! Masalah Rafi disebabkan oleh <strong>data bias</strong> (data latih terlalu sedikit dan seragam). Solusinya adalah memperkaya data input dengan contoh yang <strong>lengkap dan beragam</strong>.')">✅ Periksa Jawaban Tahap 4</button>
+        <div class="feedback-box" id="gp4-fb"></div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn btn-outline" onclick="switchTab('materi2')">⬅️ Kembali ke Materi</button>
+        <button class="btn" onclick="switchTab('ujian')">Siap Uji Pemahaman! 🏆 ➡️</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANEL 5: UJI PEMAHAMAN (EVALUASI OTOMATIS & ACAK)
+         ========================================================= -->
+    <section class="section-panel" id="panel-ujian">
+      <div class="card">
+        <div class="card-header">
+          <span class="badge-pill bg-pink">Evaluasi Akhir Bab 4</span>
+          <h2>🏆 Uji Pemahaman Klasifikasi &amp; Data Input KA</h2>
+        </div>
+        <div class="quiz-meta">
+          <div>
+            <strong>Jumlah Soal:</strong> 15 Soal Variatif (Pilihan Ganda, Benar-Salah, Menjodohkan)<br/>
+            <span style="font-size:0.86rem; color:var(--text-muted);">Tingkat Kesulitan: 5 Mudah • 5 Sedang • 5 Sulit | Urutan soal diacak otomatis setiap sesi!</span>
+          </div>
+          <button class="btn btn-outline" onclick="initQuiz(true)">🔀 Acak Ulang Soal</button>
+        </div>
+
+        <!-- SCORE RESULT CONTAINER -->
+        <div id="quiz-result-area" style="display:none;"></div>
+
+        <!-- QUESTIONS LIST -->
+        <div id="quiz-questions-container"></div>
+
+        <!-- SUBMIT BUTTON -->
+        <div style="text-align:center; margin-top: 22px;" id="quiz-submit-wrap">
+          <button class="btn" style="font-size:1.05rem; padding: 13px 28px;" onclick="submitQuiz()">📝 Selesai &amp; Nilai Jawaban Saya</button>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn btn-outline" onclick="switchTab('latihan')">⬅️ Kembali ke Latihan Terbimbing</button>
+        <button class="btn btn-blue" onclick="switchTab('peta')">🏠 Kembali ke Menu Utama</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER & WATERMARK -->
+  <footer class="footer">
+    <div class="watermark-pill" id="watermark-display">Dibuat oleh Siti Sundari, M.Pd. – SMPN 2 Ganeas</div>
+    <div>Modul Pembelajaran Interaktif Koding dan Kecerdasan Artifisial SD/MI Kelas V • Bab 4 (2026)</div>
+  </footer>
+
+  <!-- MODAL CUSTOMIZE WATERMARK IDENTITY -->
+  <div class="modal-backdrop" id="identity-modal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">✏️ Sesuaikan Identitas Watermark</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted);">Ubah nama guru dan nama sekolah untuk ditampilkan pada bagian bawah modul dan hasil cetak:</p>
+      <div class="form-group">
+        <label for="input-teacher">Nama Guru</label>
+        <input type="text" id="input-teacher" value="Siti Sundari, M.Pd." placeholder="Masukkan nama guru..." />
+      </div>
+      <div class="form-group">
+        <label for="input-school">Nama Sekolah</label>
+        <input type="text" id="input-school" value="SMPN 2 Ganeas" placeholder="Masukkan nama sekolah..." />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button class="btn btn-outline" onclick="closeIdentityModal()">Batal</button>
+        <button class="btn" onclick="saveIdentity()">💾 Simpan Identitas</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       AUDIO SYNTHESIZER (100% OFFLINE WEB AUDIO API)
+       ========================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(540, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.14);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.11);
+            g.gain.setValueAtTime(0.1, now + idx * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.32);
+            o.start(now + idx * 0.11);
+            o.stop(now + idx * 0.11 + 0.32);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-audio');
+      btn.textContent = soundEnabled ? '🔊 Suara: Aktif' : '🔇 Suara: Mati';
+      if (soundEnabled) playTone('click');
+    }
+
+    /* =========================================================
+       NAVIGATION & PROGRESS TRACKING
+       ========================================================= */
+    const state = {
+      visited: { peta: true, materi1: false, materi2: false, latihan: false, ujian: false },
+      guidedDone: { 1: false, 2: false, 3: false, 4: false },
+      quizDone: false
+    };
+
+    function updateProgress() {
+      let points = 0;
+      if (state.visited.peta) points += 15;
+      if (state.visited.materi1) points += 20;
+      if (state.visited.materi2) points += 20;
+      const guidedCount = Object.values(state.guidedDone).filter(Boolean).length;
+      points += guidedCount * 5;
+      if (state.quizDone) points += 25;
+
+      const pct = Math.min(100, points);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+
+      if (state.visited.peta) document.getElementById('tab-peta').classList.add('completed');
+      if (state.visited.materi1) document.getElementById('tab-materi1').classList.add('completed');
+      if (state.visited.materi2) document.getElementById('tab-materi2').classList.add('completed');
+      if (guidedCount === 4) document.getElementById('tab-latihan').classList.add('completed');
+      if (state.quizDone) document.getElementById('tab-ujian').classList.add('completed');
+    }
+
+    function switchTab(tabId) {
+      playTone('click');
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById('panel-' + tabId).classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+
+      state.visited[tabId] = true;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleKeyword(el) {
+      playTone('click');
+      el.classList.toggle('open');
+    }
+
+    /* =========================================================
+       WATERMARK IDENTITY CUSTOMIZATION
+       ========================================================= */
+    function openIdentityModal() {
+      playTone('click');
+      document.getElementById('identity-modal').classList.add('open');
+    }
+
+    function closeIdentityModal() {
+      playTone('click');
+      document.getElementById('identity-modal').classList.remove('open');
+    }
+
+    function saveIdentity() {
+      const teacher = document.getElementById('input-teacher').value.trim() || 'Siti Sundari, M.Pd.';
+      const school = document.getElementById('input-school').value.trim() || 'SMPN 2 Ganeas';
+      document.getElementById('watermark-display').textContent = `Dibuat oleh ${teacher} – ${school}`;
+      try {
+        localStorage.setItem('kka_bab4_teacher', teacher);
+        localStorage.setItem('kka_bab4_school', school);
+      } catch (e) {}
+      closeIdentityModal();
+    }
+
+    function loadIdentity() {
+      try {
+        const t = localStorage.getItem('kka_bab4_teacher');
+        const s = localStorage.getItem('kka_bab4_school');
+        if (t && s) {
+          document.getElementById('input-teacher').value = t;
+          document.getElementById('input-school').value = s;
+          document.getElementById('watermark-display').textContent = `Dibuat oleh ${t} – ${s}`;
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       INTERACTIVE SIMULATORS IN CONTENT
+       ========================================================= */
+    function runClassifySim(rule) {
+      playTone('click');
+      const box = document.getElementById('classify-sim-output');
+      const items = [
+        { name: '🍎 Apel Merah', warna: 'merah', bentuk: 'bulat', jenis: 'buah' },
+        { name: '🍌 Pisang Kuning', warna: 'kuning', bentuk: 'lonjong', jenis: 'buah' },
+        { name: '🍅 Tomat Merah', warna: 'merah', bentuk: 'bulat', jenis: 'buah' },
+        { name: '⚽ Bola Sepak', warna: 'putih-hitam', bentuk: 'bulat', jenis: 'mainan' },
+        { name: '📒 Buku Tulis Kuning', warna: 'kuning', bentuk: 'persegi', jenis: 'alat_tulis' },
+        { name: '🍊 Jeruk Oranye', warna: 'oranye', bentuk: 'bulat', jenis: 'buah' },
+        { name: '🍓 Stroberi Merah', warna: 'merah', bentuk: 'kerucut', jenis: 'buah' },
+        { name: '🧱 Balok Kayu Merah', warna: 'merah', bentuk: 'persegi', jenis: 'mainan' }
+      ];
+
+      let matched = [];
+      let title = '';
+      let note = '';
+
+      if (rule === 'warna_merah') {
+        title = '🎨 Hasil Klasifikasi Tunggal (Ciri: Berwarna Merah)';
+        matched = items.filter(i => i.warna === 'merah');
+        note = 'Semua benda berwarna merah masuk kelompok ini meskipun bentuk dan fungsinya berbeda (ada buah, ada balok mainan).';
+      } else if (rule === 'bentuk_bulat') {
+        title = '⚪ Hasil Klasifikasi Tunggal (Ciri: Berbentuk Bulat)';
+        matched = items.filter(i => i.bentuk === 'bulat');
+        note = 'Semua benda berbentuk bulat masuk kelompok ini meskipun warnanya bermacam-macam (merah, putih-hitam, oranye).';
+      } else if (rule === 'berganda_merah_bulat') {
+        playTone('correct');
+        title = '🔀 Hasil Klasifikasi Berganda (Ciri: Berwarna Merah DAN Berbentuk Bulat)';
+        matched = items.filter(i => i.warna === 'merah' && i.bentuk === 'bulat');
+        note = 'Hanya benda yang memenuhi KEDUA syarat sekaligus (merah DAN bulat) yang terpilih! Stroberi (kerucut) dan Balok (persegi) tidak masuk.';
+      } else {
+        playTone('correct');
+        title = '🔀 Hasil Klasifikasi Berganda (Ciri: Jenis Buah DAN Berwarna Kuning)';
+        matched = items.filter(i => i.jenis === 'buah' && i.warna === 'kuning');
+        note = 'Buku tulis kuning tidak masuk karena bukan buah, sedangkan apel merah tidak masuk karena tidak berwarna kuning.';
+      }
+
+      box.innerHTML = `
+        <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px;">${title} (${matched.length} Benda Terpilih)</div>
+        <div class="item-chip-list">
+          ${matched.map(m => `<span class="item-chip">${m.name}</span>`).join('')}
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:10px; margin-bottom:0;"><strong>Penjelasan Si Koka:</strong> ${note}</p>
+      `;
+    }
+
+    function runBiasSim(mode) {
+      playTone('click');
+      const box = document.getElementById('bias-sim-output');
+      if (mode === 'bias_siang') {
+        box.innerHTML = `
+          <div style="color:#b91c1c; font-weight:800; margin-bottom:6px;">⚠️ Terjadi Data Bias Pencahayaan! (Akurasi Malam Hari: 28%)</div>
+          <p style="margin-bottom:4px;">• <strong>Saat Diuji Siang Hari:</strong> KA mengenali mobil dengan lancar karena suasana terang sesuai data latih.</p>
+          <p style="margin-bottom:4px;">• <strong>Saat Diuji Malam Hari:</strong> KA kebingungan! Ia mengira sorotan lampu mobil di jalan gelap sebagai <em>tiang lampu</em> atau <em>kunang-kunang</em>.</p>
+          <p style="margin-bottom:0; color:#7f1d1d;"><strong>Kesimpulan:</strong> Data input hanya berisi foto siang hari sehingga KA bias terhadap kondisi terang.</p>
+        `;
+      } else if (mode === 'bias_sedan') {
+        box.innerHTML = `
+          <div style="color:#b45309; font-weight:800; margin-bottom:6px;">⚠️ Terjadi Data Bias Ukuran &amp; Bentuk! (Akurasi Kendaraan Besar: 32%)</div>
+          <p style="margin-bottom:4px;">• <strong>Saat Melihat Mobil Sedan:</strong> KA menebak dengan benar: <em>"Ini kendaraan!"</em></p>
+          <p style="margin-bottom:4px;">• <strong>Saat Melihat Bus Sekolah atau Truk:</strong> KA gagal mengenalinya dan menganggapnya sebagai <em>bangunan atau tembok bergerak</em>!</p>
+          <p style="margin-bottom:0; color:#78350f;"><strong>Kesimpulan:</strong> Data latih terlalu seragam (hanya mobil kecil) sehingga KA tidak mengenal variasi kendaraan besar.</p>
+        `;
+      } else {
+        playTone('correct');
+        box.innerHTML = `
+          <div style="color:#15803d; font-weight:800; margin-bottom:6px;">🌟 Data Input Lengkap &amp; Beragam! (Akurasi Rata-Rata: 97%)</div>
+          <p style="margin-bottom:4px;">• <strong>Uji Berbagai Jenis Kendaraan:</strong> KA mampu membedakan sepeda motor, mobil sedan, bus, dan truk dengan tepat.</p>
+          <p style="margin-bottom:4px;">• <strong>Uji Siang, Hujan, &amp; Malam Hari:</strong> Karena sudah belajar dari beragam kondisi cuaca dan cahaya, prediksi KA tetap akurat dan aman!</p>
+          <p style="margin-bottom:0; color:#14532d;"><strong>Kesimpulan:</strong> Data input yang lengkap dan beragam mencegah data bias serta membuat KA semakin cerdas.</p>
+        `;
+      }
+    }
+
+    /* =========================================================
+       GUIDED PRACTICE LOGIC
+       ========================================================= */
+    function checkGuided(num, correctVal, explanation) {
+      const selected = document.querySelector(`input[name="gp${num}"]:checked`);
+      const fb = document.getElementById(`gp${num}-fb`);
+      if (!selected) {
+        playTone('wrong');
+        fb.className = 'feedback-box show wrong';
+        fb.innerHTML = '⚠️ <strong>Pilih salah satu jawaban terlebih dahulu</strong> sebelum memeriksa ya!';
+        return;
+      }
+      if (selected.value === correctVal) {
+        playTone('correct');
+        fb.className = 'feedback-box show correct';
+        fb.innerHTML = `🎉 <strong>Benar!</strong> ${explanation}`;
+        state.guidedDone[num] = true;
+        updateProgress();
+      } else {
+        playTone('wrong');
+        fb.className = 'feedback-box show wrong';
+        fb.innerHTML = `💡 <strong>Belum tepat, ayo coba lagi!</strong> Baca kembali petunjuk pada Subbab ${num === 1 ? 'A' : num === 3 ? 'C' : 'D'}, lalu pilih jawaban yang paling sesuai.`;
+      }
+    }
+
+    function checkGuidedMatch2() {
+      const m1 = document.getElementById('gp2-m1').value;
+      const m2 = document.getElementById('gp2-m2').value;
+      const m3 = document.getElementById('gp2-m3').value;
+      const fb = document.getElementById('gp2-fb');
+
+      if (!m1 || !m2 || !m3) {
+        playTone('wrong');
+        fb.className = 'feedback-box show wrong';
+        fb.innerHTML = '⚠️ <strong>Lengkapi ketiga pasangan tahapan KA</strong> di atas terlebih dahulu ya!';
+        return;
+      }
+
+      if (m1 === 'contoh' && m2 === 'ciri' && m3 === 'prediksi') {
+        playTone('correct');
+        fb.className = 'feedback-box show correct';
+        fb.innerHTML = '🎉 <strong>Sempurna!</strong> Urutan kerja KA dalam mengklasifikasi adalah: menerima <strong>data contoh berlabel</strong> → mengamati dan mencari <strong>persamaan ciri</strong> → melakukan <strong>prediksi pada objek baru</strong>.';
+        state.guidedDone[2] = true;
+        updateProgress();
+      } else {
+        playTone('wrong');
+        fb.className = 'feedback-box show wrong';
+        fb.innerHTML = '💡 <strong>Masih ada urutan tahapan yang tertukar!</strong> Ingat alurnya: Data Contoh → Cari Ciri → Prediksi Objek Baru.';
+      }
+    }
+
+    /* =========================================================
+       ASSESSMENT QUESTION BANK (15 NEW COMPETENCY-ALIGNED ITEMS)
+       5 MUDAH, 5 SEDANG, 5 SULIT | VARIED TYPES: PG, B/S, MATCHING
+       ========================================================= */
+    const questionBank = [
+      // --- 5 SOAL MUDAH ---
+      {
+        id: 'q1',
+        difficulty: 'Mudah',
+        type: 'pg',
+        prompt: 'Kegiatan mengelompokkan benda-benda di sekitar kita berdasarkan persamaan ciri seperti warna, bentuk, ukuran, atau fungsi disebut ....',
+        options: [
+          'Klasifikasi',
+          'Dekorasi',
+          'Data Bias',
+          'Komunikasi'
+        ],
+        answer: 0,
+        explanation: 'Klasifikasi adalah proses mengelompokkan benda atau informasi ke dalam kategori tertentu berdasarkan persamaan ciri yang dimilikinya.'
+      },
+      {
+        id: 'q2',
+        difficulty: 'Mudah',
+        type: 'pg',
+        prompt: 'Ibu memisahkan sendok, garpu, dan piring ke rak dapur, sedangkan pensil, penghapus, dan penggaris ke meja belajar. Pengelompokan tersebut dilakukan berdasarkan ciri ....',
+        options: [
+          'Fungsi benda',
+          'Warna benda',
+          'Bau benda',
+          'Suhu benda'
+        ],
+        answer: 0,
+        explanation: 'Sendok-piring dikelompokkan sebagai alat makan dan pensil-penggaris sebagai alat tulis, sehingga dasar pengelompokannya adalah fungsi benda.'
+      },
+      {
+        id: 'q3',
+        difficulty: 'Mudah',
+        type: 'bs',
+        prompt: 'Pernyataan Benar atau Salah: "Klasifikasi berganda adalah pengelompokan benda yang menggunakan dua atau lebih aturan ciri secara bersamaan, misalnya berwarna hijau DAN berbentuk bulat."',
+        options: ['Benar', 'Salah'],
+        answer: 0,
+        explanation: 'Benar! Klasifikasi berganda menggabungkan lebih dari satu kriteria ciri sekaligus agar kelompok benda lebih spesifik.'
+      },
+      {
+        id: 'q4',
+        difficulty: 'Mudah',
+        type: 'pg',
+        prompt: 'Saat melakukan klasifikasi secara manual, alat utama yang digunakan manusia untuk mengenali warna, bentuk, dan ukuran benda adalah ....',
+        options: [
+          'Pancaindra dan logika berpikir',
+          'Kabel jaringan dan baterai',
+          'Algoritma mesin pabrik',
+          'Layar monitor dan printer'
+        ],
+        answer: 0,
+        explanation: 'Manusia melakukan klasifikasi manual menggunakan pancaindra (seperti mata dan tangan) serta logika berpikir.'
+      },
+      {
+        id: 'q5',
+        difficulty: 'Mudah',
+        type: 'pg',
+        prompt: 'Agar Kecerdasan Artifisial (KA) dapat mengenali dan mengklasifikasikan objek baru dengan tepat, tahap pertama yang harus diberikan kepada KA adalah ....',
+        options: [
+          'Data contoh (data latih) yang sudah diberi label',
+          'Menghapus seluruh memori komputer',
+          'Mematikan kamera dan mikrofon',
+          'Mengganti warna layar komputer'
+        ],
+        answer: 0,
+        explanation: 'KA memulai proses klasifikasi dengan mempelajari data contoh (data latih) agar dapat menemukan persamaan ciri setiap kelompok.'
+      },
+
+      // --- 5 SOAL SEDANG ---
+      {
+        id: 'q6',
+        difficulty: 'Sedang',
+        type: 'pg',
+        prompt: 'Di atas meja terdapat: (1) Jeruk oranye bulat, (2) Apel merah bulat, (3) Pisang kuning lonjong, (4) Bola pingpong oranye bulat. Jika Alya membuat kelompok klasifikasi berganda "Buah DAN Berbentuk Bulat", benda nomor berapa saja yang masuk?',
+        options: [
+          'Nomor (1) dan (2)',
+          'Nomor (1) dan (4)',
+          'Nomor (2) dan (3)',
+          'Nomor (3) dan (4)'
+        ],
+        answer: 0,
+        explanation: 'Jeruk (1) dan Apel (2) memenuhi kedua syarat yaitu termasuk buah DAN berbentuk bulat. Pisang (3) berbentuk lonjong, sedangkan bola pingpong (4) bukan buah.'
+      },
+      {
+        id: 'q7',
+        difficulty: 'Sedang',
+        type: 'match',
+        prompt: 'Pasangkan urutan langkah Kecerdasan Artifisial (KA) dalam melakukan klasifikasi berikut dengan penjelasan yang tepat!',
+        pairs: [
+          { left: 'Langkah 1: Input Data Contoh', right: 'KA menerima ratusan gambar objek yang telah diberi label nama' },
+          { left: 'Langkah 2: Ekstraksi Ciri & Pola', right: 'KA mencari persamaan ciri bentuk, warna, dan garis pada setiap kelompok' },
+          { left: 'Langkah 3: Prediksi Objek Baru', right: 'KA mencocokkan ciri benda baru dan menentukan masuk kelompok mana' }
+        ],
+        distractors: ['KA menyalakan kipas angin secara manual'],
+        explanation: 'KA mengklasifikasikan objek melalui alur: mempelajari data contoh → mencari persamaan ciri/pola → memprediksi kategori objek baru.'
+      },
+      {
+        id: 'q8',
+        difficulty: 'Sedang',
+        type: 'bs',
+        prompt: 'Pernyataan Benar atau Salah: "Klasifikasi oleh KA lebih unggul daripada klasifikasi manual ketika harus memilah ratusan ribu paket barang di gudang dengan cepat dan tanpa lelah."',
+        options: ['Benar', 'Salah'],
+        answer: 0,
+        explanation: 'Benar! KA mampu bekerja sangat cepat, konsisten, dan tidak lelah saat menangani data atau benda dalam jumlah sangat besar.'
+      },
+      {
+        id: 'q9',
+        difficulty: 'Sedang',
+        type: 'pg',
+        prompt: 'Kesalahan klasifikasi yang terjadi pada Kecerdasan Artifisial akibat data latih yang diberikan terlalu sedikit atau terlalu seragam disebut ....',
+        options: [
+          'Data Bias',
+          'Klasifikasi Manual',
+          'Logika Berganda',
+          'Sensor Optik'
+        ],
+        answer: 0,
+        explanation: 'Data bias terjadi ketika data input kurang beragam atau terlalu sedikit, sehingga KA membuat kesimpulan sempit dan keliru saat menghadapi variasi baru.'
+      },
+      {
+        id: 'q10',
+        difficulty: 'Sedang',
+        type: 'bs',
+        prompt: 'Pernyataan Benar atau Salah: "Kecerdasan Artifisial tidak memerlukan bantuan manusia untuk menyiapkan data latih yang beragam karena KA sudah memiliki perasaan sejak dibuat."',
+        options: ['Benar', 'Salah'],
+        answer: 1,
+        explanation: 'Salah! KA tidak memiliki perasaan dan tidak bisa belajar sendiri tanpa data yang disiapkan manusia. Kualitas data dari manusia sangat menentukan akurasi KA.'
+      },
+
+      // --- 5 SOAL SULIT ---
+      {
+        id: 'q11',
+        difficulty: 'Sulit',
+        type: 'pg',
+        prompt: 'Sebuah aplikasi KA pengenal tulisan tangan hanya dilatih menggunakan contoh tulisan rapi dengan tinta hitam di atas kertas putih. Saat siswa menulis angka "7" menggunakan spidol biru di kertas bergaris, KA gagal membacanya. Analisis penyebab paling tepat dari kejadian ini adalah ....',
+        options: [
+          'Data input pelatihan kurang beragam warna latar dan alat tulis sehingga menyebabkan data bias pada model KA',
+          'Aplikasi KA tersebut sebenarnya adalah mesin non-cerdas seperti kalkulator saku',
+          'Angka 7 tidak memiliki ciri bentuk yang dapat diamati oleh sensor kamera',
+          'Klasifikasi manual juga tidak akan pernah bisa membaca tulisan spidol biru'
+        ],
+        answer: 0,
+        explanation: 'Karena KA hanya dilatih dengan tinta hitam di kertas polos, model mengalami data bias dan gagal mengenali variasi warna tinta maupun latar kertas bergaris.'
+      },
+      {
+        id: 'q12',
+        difficulty: 'Sulit',
+        type: 'match',
+        prompt: 'Pasangkan situasi berikut dengan metode klasifikasi yang paling tepat digunakan (Manual oleh Manusia atau Otomatis oleh KA)!',
+        pairs: [
+          { left: 'Memilah 200.000 foto sampah plastik dan logam di pabrik daur ulang dalam 1 jam', right: 'Klasifikasi oleh KA (cepat, konsisten, dan tidak lelah)' },
+          { left: 'Memilih 3 buah mangga terbaik untuk hadiah nenek dengan mencium aromanya', right: 'Klasifikasi Manual (memakai indra penciuman & pertimbangan perasaan)' },
+          { left: 'Menyaring ribuan pesan spam yang masuk ke kotak surat elektronik setiap detik', right: 'Klasifikasi oleh KA (mengenali pola teks data besar secara otomatis)' }
+        ],
+        distractors: ['Menggunakan senter tanpa baterai'],
+        explanation: 'KA unggul untuk penyortiran data/benda dalam skala besar dan kecepatan tinggi, sedangkan manusia unggul dalam penilaian indrawi yang halus dan empati.'
+      },
+      {
+        id: 'q13',
+        difficulty: 'Sulit',
+        type: 'pg',
+        prompt: 'Arif ingin melatih KA agar dapat mengklasifikasikan sampah organik dan anorganik di sekolah dengan akurasi tinggi. Strategi pengumpulan data input manakah yang paling tepat dilakukan Arif?',
+        options: [
+          'Mengambil ratusan foto berbagai jenis sampah (daun, sisa makanan, botol plastik, kaleng, kertas) dari berbagai sudut dan pencahayaan',
+          'Mengambil 2 foto daun kering saja dan 2 foto botol plastik merek yang sama dari satu sudut',
+          'Hanya memasukkan foto sampah yang berwarna hijau agar kamera tidak bingung',
+          'Menggunakan foto hewan peliharaan sebagai pengganti foto sampah organik'
+        ],
+        answer: 0,
+        explanation: 'Data input yang lengkap, banyak, dan beragam sudut serta pencahayaan membantu KA mempelajari ciri sejati setiap jenis sampah dan menghindari data bias.'
+      },
+      {
+        id: 'q14',
+        difficulty: 'Sulit',
+        type: 'bs',
+        prompt: 'Pernyataan Benar atau Salah: "Jika sebuah mesin KA pengenal wajah dilatih dengan 1.000 foto orang dewasa tetapi 0 foto anak-anak, maka mesin tersebut kemungkinan besar akan mengalami penurunan akurasi saat mengenali wajah siswa SD."',
+        options: ['Benar', 'Salah'],
+        answer: 0,
+        explanation: 'Benar! Ketiadaan contoh wajah anak-anak dalam data latih menyebabkan data bias usia, sehingga KA kurang akurat mengenali proporsi wajah anak-anak.'
+      },
+      {
+        id: 'q15',
+        difficulty: 'Sulit',
+        type: 'match',
+        prompt: 'Pasangkan kasus kesalahan prediksi KA berikut dengan perbaikan data input yang paling sesuai!',
+        pairs: [
+          { left: 'KA mengira semua kucing berwarna oranye karena hanya dilatih foto kucing oranye', right: 'Tambahkan foto kucing hitam, putih, belang, dan abu-abu' },
+          { left: 'KA pengenal suara hanya mengerti suara laki-laki dewasa', right: 'Tambahkan rekaman suara anak-anak dan perempuan dengan beragam nada' },
+          { left: 'KA pengenal rambu lalu lintas gagal saat cuaca mendung', right: 'Tambahkan foto rambu saat mendung, hujan, dan sore hari' }
+        ],
+        distractors: ['Kurangi jumlah data latih menjadi hanya 1 contoh saja'],
+        explanation: 'Setiap bentuk data bias (warna, usia/suara, maupun cuaca) dapat diatasi dengan menambahkan data latih yang mewakili variasi tersebut secara seimbang.'
+      }
+    ];
+
+    let activeQuiz = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuiz(playSound = false) {
+      if (playSound) playTone('click');
+      document.getElementById('quiz-result-area').style.display = 'none';
+      document.getElementById('quiz-submit-wrap').style.display = 'block';
+
+      activeQuiz = shuffleArray(questionBank).map((q) => {
+        const cloned = JSON.parse(JSON.stringify(q));
+        if (cloned.type === 'pg') {
+          const indexedOpts = cloned.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === cloned.answer
+          }));
+          cloned.shuffledOptions = shuffleArray(indexedOpts);
+        } else if (cloned.type === 'bs') {
+          cloned.shuffledOptions = cloned.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === cloned.answer
+          }));
+        } else if (cloned.type === 'match') {
+          const allRight = [
+            ...cloned.pairs.map(p => p.right),
+            ...(cloned.distractors || [])
+          ];
+          cloned.shuffledRightOptions = shuffleArray(allRight);
+        }
+        return cloned;
+      });
+
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = '';
+
+      activeQuiz.forEach((q, idx) => {
+        const diffClass = q.difficulty === 'Mudah' ? 'diff-mudah' : q.difficulty === 'Sedang' ? 'diff-sedang' : 'diff-sulit';
+        const typeLabel = q.type === 'pg' ? 'Pilihan Ganda' : q.type === 'bs' ? 'Benar / Salah' : 'Menjodohkan';
+
+        let bodyHtml = '';
+        if (q.type === 'pg' || q.type === 'bs') {
+          const letters = ['A', 'B', 'C', 'D'];
+          bodyHtml = `<div class="option-list">`;
+          q.shuffledOptions.forEach((opt, oIdx) => {
+            const prefix = q.type === 'pg' ? `${letters[oIdx]}. ` : '';
+            bodyHtml += `
+              <label class="option-item">
+                <input type="radio" name="quiz_${q.id}" value="${oIdx}" />
+                <span>${prefix}${opt.text}</span>
+              </label>
+            `;
+          });
+          bodyHtml += `</div>`;
+        } else if (q.type === 'match') {
+          bodyHtml = `<div style="margin-top:10px;">`;
+          q.pairs.forEach((pair, pIdx) => {
+            bodyHtml += `
+              <div class="match-row">
+                <div><strong>${pIdx + 1}. ${pair.left}</strong></div>
+                <select class="match-select" id="quiz_${q.id}_m${pIdx}">
+                  <option value="">-- Pilih Pasangan yang Tepat --</option>
+                  ${q.shuffledRightOptions.map(r => `<option value="${r.replace(/"/g, '&quot;')}">${r}</option>`).join('')}
+                </select>
+              </div>
+            `;
+          });
+          bodyHtml += `</div>`;
+        }
+
+        container.innerHTML += `
+          <div class="q-card" id="card_${q.id}">
+            <div class="q-top">
+              <span style="font-weight:800; color:var(--primary-dark);">Soal No. ${idx + 1}</span>
+              <div>
+                <span class="badge-pill bg-teal" style="font-size:0.72rem;">${typeLabel}</span>
+                <span class="diff-badge ${diffClass}">${q.difficulty}</span>
+              </div>
+            </div>
+            <p style="font-weight:700; font-size:0.98rem; color:#0f172a;">${q.prompt}</p>
+            ${bodyHtml}
+            <div class="feedback-box" id="fb_${q.id}"></div>
+          </div>
+        `;
+      });
+    }
+
+    function submitQuiz() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unanswered = 0;
+
+      const diffStats = {
+        Mudah: { ok: 0, total: 0 },
+        Sedang: { ok: 0, total: 0 },
+        Sulit: { ok: 0, total: 0 }
+      };
+
+      activeQuiz.forEach((q) => {
+        diffStats[q.difficulty].total++;
+        const fb = document.getElementById(`fb_${q.id}`);
+        let isCorrect = false;
+        let userAnswerText = '';
+        let correctAnswerText = '';
+
+        if (q.type === 'pg' || q.type === 'bs') {
+          const checked = document.querySelector(`input[name="quiz_${q.id}"]:checked`);
+          const rightObj = q.shuffledOptions.find(o => o.isCorrect);
+          correctAnswerText = rightObj ? rightObj.text : '';
+
+          if (!checked) {
+            unanswered++;
+            userAnswerText = '<em>(Belum dijawab)</em>';
+          } else {
+            const chosenIdx = parseInt(checked.value, 10);
+            const chosenObj = q.shuffledOptions[chosenIdx];
+            userAnswerText = chosenObj.text;
+            if (chosenObj.isCorrect) {
+              isCorrect = true;
+            }
+          }
+        } else if (q.type === 'match') {
+          let allMatchOk = true;
+          let anyEmpty = false;
+          const userPairs = [];
+          const correctPairs = [];
+
+          q.pairs.forEach((pair, pIdx) => {
+            const sel = document.getElementById(`quiz_${q.id}_m${pIdx}`);
+            const val = sel ? sel.value : '';
+            if (!val) anyEmpty = true;
+            if (val !== pair.right) allMatchOk = false;
+            userPairs.push(`${pair.left} → ${val || '(kosong)'}`);
+            correctPairs.push(`${pair.left} → ${pair.right}`);
+          });
+
+          if (anyEmpty) unanswered++;
+          if (allMatchOk) isCorrect = true;
+          userAnswerText = userPairs.join('; ');
+          correctAnswerText = correctPairs.join('; ');
+        }
+
+        if (isCorrect) {
+          correctCount++;
+          diffStats[q.difficulty].ok++;
+          fb.className = 'feedback-box show correct';
+          fb.innerHTML = `✅ <strong>Benar!</strong><br/><strong>Pembahasan:</strong> ${q.explanation}`;
+        } else {
+          wrongCount++;
+          fb.className = 'feedback-box show wrong';
+          fb.innerHTML = `❌ <strong>Kurang Tepat.</strong> Jawabanmu: ${userAnswerText}<br/><strong>Kunci Jawaban:</strong> ${correctAnswerText}<br/><strong>Pembahasan:</strong> ${q.explanation}`;
+        }
+      });
+
+      const totalQ = activeQuiz.length;
+      const finalScore = Math.round((correctCount / totalQ) * 100);
+
+      let predicate = '';
+      let advice = '';
+      if (finalScore >= 90) {
+        predicate = '🌟 Luar Biasa! Pelatih KA Handal Kelas V!';
+        advice = 'Kamu sangat menguasai konsep klasifikasi, cara KA belajar mengelompokkan data, perbandingan manual vs KA, serta cara mencegah data bias!';
+        playTone('fanfare');
+      } else if (finalScore >= 75) {
+        predicate = '👏 Hebat! Pemahaman Sangat Baik!';
+        advice = 'Sebagian besar materi Bab 4 sudah kamu kuasai dengan baik. Perhatikan kembali pembahasan soal yang masih keliru agar semakin mantap.';
+        playTone('fanfare');
+      } else if (finalScore >= 60) {
+        predicate = '👍 Cukup Baik! Terus Berlatih!';
+        advice = 'Kamu sudah memahami dasar klasifikasi, namun masih perlu mengulang materi tentang klasifikasi berganda dan pengaruh variasi data input.';
+        playTone('correct');
+      } else {
+        predicate = '💪 Tetap Semangat! Ayo Belajar Lagi Bersama Si Koka!';
+        advice = 'Jangan menyerah! Coba kembali simulasi interaktif di Bab 4 dan baca rangkuman materinya, lalu ulangi ujian untuk meningkatkan nilaimu.';
+        playTone('wrong');
+      }
+
+      const resultArea = document.getElementById('quiz-result-area');
+      resultArea.style.display = 'block';
+      resultArea.innerHTML = `
+        <div class="score-banner">
+          <!-- Trophy SVG -->
+          <svg width="64" height="64" viewBox="0 0 64 64" style="margin-bottom:6px;">
+            <path d="M18 12 H46 V26 C46 35 39 41 32 41 C25 41 18 35 18 26 Z" fill="#fbbf24" stroke="#ffffff" stroke-width="2.5"/>
+            <path d="M18 16 H11 C9 16 8 22 13 26 C16 28 18 28 18 28" fill="none" stroke="#fbbf24" stroke-width="3"/>
+            <path d="M46 16 H53 C55 16 56 22 51 26 C48 28 46 28 46 28" fill="none" stroke="#fbbf24" stroke-width="3"/>
+            <rect x="28" y="41" width="8" height="10" fill="#fbbf24"/>
+            <rect x="20" y="51" width="24" height="6" rx="3" fill="#ffffff"/>
+          </svg>
+          <div class="score-circle">
+            <span class="num">${finalScore}</span>
+            <span class="lbl">NILAI AKHIR</span>
+          </div>
+          <h3 style="color:#ffffff; margin:4px 0; font-size:1.3rem;">${predicate}</h3>
+          <p style="max-width:650px; margin:6px auto 12px; opacity:0.95;">${advice}</p>
+          <div class="stat-pills">
+            <div class="stat-pill">✅ Benar: ${correctCount} soal</div>
+            <div class="stat-pill">❌ Salah: ${wrongCount} soal</div>
+            <div class="stat-pill">🟢 Mudah: ${diffStats.Mudah.ok}/${diffStats.Mudah.total}</div>
+            <div class="stat-pill">🟡 Sedang: ${diffStats.Sedang.ok}/${diffStats.Sedang.total}</div>
+            <div class="stat-pill">🔴 Sulit: ${diffStats.Sulit.ok}/${diffStats.Sulit.total}</div>
+          </div>
+          ${unanswered > 0 ? `<p style="font-size:0.84rem; color:#fde68a;">Catatan: Terdapat ${unanswered} soal yang belum terisi lengkap saat penilaian.</p>` : ''}
+          <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-amber" onclick="initQuiz(true)">🔄 Ulangi Ujian (Soal Acak Baru)</button>
+            <button class="btn btn-outline" onclick="switchTab('peta')">🏠 Kembali ke Menu Utama</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('quiz-submit-wrap').style.display = 'none';
+      state.quizDone = true;
+      updateProgress();
+      resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadIdentity();
+      initQuiz(false);
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
